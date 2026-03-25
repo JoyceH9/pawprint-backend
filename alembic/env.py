@@ -12,10 +12,14 @@ from alembic import context
 # --------------------------------------------------------------------------- #
 from app.database import Base  # noqa: F401  – registers Base.metadata
 import app.models  # noqa: F401  – registers all table definitions
+from app.config import settings  # Import settings to get DATABASE_URL from .env
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+# Override sqlalchemy.url with the value from .env
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

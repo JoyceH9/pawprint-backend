@@ -1,9 +1,12 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 
 from sqlalchemy import Date, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+
+# 北京时间 (UTC+8)
+BEIJING_TZ = timezone(timedelta(hours=8))
 
 
 class Pet(Base):
@@ -24,7 +27,7 @@ class Pet(Base):
     avatar_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     health_status: Mapped[str] = mapped_column(String(50), default="Good", nullable=False)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
+        DateTime, default=lambda: datetime.now(BEIJING_TZ), nullable=False
     )
 
     # Relationships

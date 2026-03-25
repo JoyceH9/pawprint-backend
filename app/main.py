@@ -1,3 +1,4 @@
+import logging
 import os
 from contextlib import asynccontextmanager
 
@@ -7,6 +8,12 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.routers import auth, daily_logs, medical, pets, reminders, upload
+
+# 配置日志
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
 
 
 @asynccontextmanager

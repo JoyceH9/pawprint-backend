@@ -1,38 +1,38 @@
-# PawPrint Backend
+# PawPrint 后端
 
-A production-ready REST API for the **PawPrint** pet management application, built with FastAPI and SQLAlchemy 2.0 (async).
+**PawPrint** 宠物管理应用的生产级 REST API，基于 FastAPI 和 SQLAlchemy 2.0 (async) 构建。
 
 ---
 
-## Tech Stack
+## 技术栈
 
-| Layer | Technology |
+| 层级 | 技术 |
 |-------|-----------|
-| Framework | FastAPI 0.111 |
+| 框架 | FastAPI 0.111 |
 | ORM | SQLAlchemy 2.0 (async) |
-| Database | MySQL via aiomysql |
-| Auth | JWT (python-jose) + bcrypt (passlib) |
-| Migrations | Alembic |
-| Image Processing | Pillow |
-| File Upload | python-multipart |
+| 数据库 | MySQL via aiomysql |
+| 认证 | JWT (python-jose) + bcrypt (passlib) |
+| 数据迁移 | Alembic |
+| 图片处理 | Pillow |
+| 文件上传 | python-multipart |
 
 ---
 
-## Project Structure
+## 项目结构
 
 ```
 pawprint_backend/
 ├── app/
-│   ├── main.py          # FastAPI entry point
-│   ├── config.py        # Settings (env-driven)
-│   ├── database.py      # Async engine + session
+│   ├── main.py          # FastAPI 入口
+│   ├── config.py        # 配置（环境变量驱动）
+│   ├── database.py      # 异步引擎 + 会话
 │   ├── dependencies.py  # get_current_user
-│   ├── models/          # SQLAlchemy models
+│   ├── models/          # SQLAlchemy 模型
 │   ├── schemas/         # Pydantic v2 schemas
-│   ├── routers/         # API route handlers
-│   └── services/        # Business logic (auth, image)
-├── uploads/             # Stored images
-├── alembic/             # DB migrations
+│   ├── routers/         # API 路由处理器
+│   └── services/        # 业务逻辑（认证、图片）
+├── uploads/             # 存储的图片
+├── alembic/             # 数据库迁移
 ├── requirements.txt
 ├── .env.example
 └── alembic.ini
@@ -40,99 +40,99 @@ pawprint_backend/
 
 ---
 
-## Quick Start
+## 快速开始
 
-### 1. Clone & Install
+### 1. 克隆并安装
 
 ```bash
 cd pawprint_backend
 python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+source venv/bin/activate   # Windows: venv\\Scripts\\activate
 pip install -r requirements.txt
 ```
 
-### 2. Configure Environment
+### 2. 配置环境
 
 ```bash
 cp .env.example .env
-# Edit .env with your database credentials and a strong SECRET_KEY
+# 编辑 .env 文件，填入你的数据库凭据和一个强密码 SECRET_KEY
 ```
 
-### 3. Create Database
+### 3. 创建数据库
 
 ```sql
 CREATE DATABASE pawprint CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 4. Run Migrations
+### 4. 运行迁移
 
 ```bash
 alembic revision --autogenerate -m "initial schema"
 alembic upgrade head
 ```
 
-### 5. Start the Server
+### 5. 启动服务器
 
 ```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Visit **http://localhost:8000/docs** for the interactive Swagger UI.
+访问 **http://localhost:8000/docs** 查看交互式 Swagger UI。
 
 ---
 
-## API Overview
+## API 概览
 
-### Authentication
-| Method | Endpoint | Description |
+### 认证
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| POST | `/auth/register` | Register new user |
-| POST | `/auth/login` | Login (returns JWT) |
+| POST | `/auth/register` | 注册新用户 |
+| POST | `/auth/login` | 登录（返回 JWT） |
 
-### Pets
-| Method | Endpoint | Description |
+### 宠物
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| GET | `/pets` | List user's pets |
-| POST | `/pets` | Create pet |
-| GET | `/pets/{id}` | Get pet |
-| PUT | `/pets/{id}` | Update pet |
-| DELETE | `/pets/{id}` | Delete pet |
+| GET | `/pets` | 获取用户的宠物列表 |
+| POST | `/pets` | 创建宠物 |
+| GET | `/pets/{id}` | 获取宠物详情 |
+| PUT | `/pets/{id}` | 更新宠物 |
+| DELETE | `/pets/{id}` | 删除宠物 |
 
-### Medical Records
-| Method | Endpoint | Description |
+### 医疗记录
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| GET/POST | `/pets/{id}/medical/vaccinations` | Vaccinations |
-| DELETE | `/pets/{id}/medical/vaccinations/{id}` | Delete vaccination |
-| GET/POST | `/pets/{id}/medical/dewormings` | Dewormings |
-| DELETE | `/pets/{id}/medical/dewormings/{id}` | Delete deworming |
-| GET/POST | `/pets/{id}/medical/vet-visits` | Vet visits |
-| GET/PUT/DELETE | `/pets/{id}/medical/vet-visits/{id}` | Single vet visit |
+| GET/POST | `/pets/{id}/medical/vaccinations` | 疫苗记录 |
+| DELETE | `/pets/{id}/medical/vaccinations/{id}` | 删除疫苗记录 |
+| GET/POST | `/pets/{id}/medical/dewormings` | 驱虫记录 |
+| DELETE | `/pets/{id}/medical/dewormings/{id}` | 删除驱虫记录 |
+| GET/POST | `/pets/{id}/medical/vet-visits` | 就诊记录 |
+| GET/PUT/DELETE | `/pets/{id}/medical/vet-visits/{id}` | 单条就诊记录 |
 
-### Daily Logs
-| Method | Endpoint | Description |
+### 日常日志
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| GET | `/pets/{id}/logs?date=YYYY-MM-DD` | List logs (optionally filtered) |
-| POST | `/pets/{id}/logs` | Create log |
-| POST | `/pets/{id}/logs/{log_id}/activities` | Add activity |
-| DELETE | `/pets/{id}/logs/{log_id}/activities/{act_id}` | Delete activity |
+| GET | `/pets/{id}/logs?date=YYYY-MM-DD` | 获取日志列表（可按日期筛选） |
+| POST | `/pets/{id}/logs` | 创建日志 |
+| POST | `/pets/{id}/logs/{log_id}/activities` | 添加活动 |
+| DELETE | `/pets/{id}/logs/{log_id}/activities/{act_id}` | 删除活动 |
 
-### Reminders
-| Method | Endpoint | Description |
+### 提醒
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| GET/POST | `/pets/{id}/reminders` | List/Create |
-| PUT/DELETE | `/pets/{id}/reminders/{id}` | Update/Delete |
-| PATCH | `/pets/{id}/reminders/{id}/toggle` | Toggle enabled |
+| GET/POST | `/pets/{id}/reminders` | 列表/创建 |
+| PUT/DELETE | `/pets/{id}/reminders/{id}` | 更新/删除 |
+| PATCH | `/pets/{id}/reminders/{id}/toggle` | 切换启用状态 |
 
-### Upload
-| Method | Endpoint | Description |
+### 上传
+| 方法 | 端点 | 描述 |
 |--------|----------|-------------|
-| POST | `/upload/image` | Upload image (JPEG/PNG/WebP, ≤10MB) |
+| POST | `/upload/image` | 上传图片（JPEG/PNG/WebP，≤10MB） |
 
 ---
 
-## Authentication
+## 认证
 
-All endpoints (except `/auth/*`) require a **Bearer token** in the `Authorization` header:
+所有端点（除 `/auth/*` 外）都需要在 `Authorization` 请求头中携带 **Bearer token**：
 
 ```
 Authorization: Bearer <your_jwt_token>
@@ -140,22 +140,22 @@ Authorization: Bearer <your_jwt_token>
 
 ---
 
-## Image Upload
+## 图片上传
 
-- **Accepted formats:** JPEG, PNG, WebP
-- **Max size:** 10 MB
-- **Auto-processing:** Resized to ≤1200px wide, saved as JPEG at 85% quality
-- **Access:** Uploaded files served at `/uploads/<filename>`
+- **支持的格式：** JPEG、PNG、WebP
+- **最大大小：** 10 MB
+- **自动处理：** 调整宽度至 ≤1200px，以 JPEG 格式保存，质量 85%
+- **访问方式：** 上传的文件通过 `/uploads/<filename>` 访问
 
 ---
 
-## Environment Variables
+## 环境变量
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 |----------|---------|-------------|
-| `DATABASE_URL` | `mysql+aiomysql://root:password@localhost:3306/pawprint` | MySQL connection URL |
-| `SECRET_KEY` | `your-secret-key-change-in-production` | JWT signing secret |
-| `ALGORITHM` | `HS256` | JWT algorithm |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080` (7 days) | Token TTL |
-| `UPLOAD_DIR` | `uploads` | Directory for uploaded images |
-| `MAX_IMAGE_SIZE` | `10485760` (10 MB) | Max upload size in bytes |
+| `DATABASE_URL` | `mysql+aiomysql://root:password@localhost:3306/pawprint` | MySQL 连接 URL |
+| `SECRET_KEY` | `your-secret-key-change-in-production` | JWT 签名密钥 |
+| `ALGORITHM` | `HS256` | JWT 算法 |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080`（7天） | Token 有效期 |
+| `UPLOAD_DIR` | `uploads` | 上传图片的存储目录 |
+| `MAX_IMAGE_SIZE` | `10485760`（10 MB） | 最大上传大小（字节） |

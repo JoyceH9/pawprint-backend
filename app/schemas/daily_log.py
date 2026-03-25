@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ActivityCreate(BaseModel):
     time_of_day: time
-    activity_type: str = Field(..., pattern="^(meal|exercise|health|grooming|other)$")
+    activity_type: str = Field(..., pattern="^(meal|exercise|health|grooming|play|sleep|training|other)$")
     title: str = Field(..., min_length=1, max_length=200)
     details: str | None = None
     tag: str | None = None
@@ -54,4 +54,4 @@ class DailyLogResponse(BaseModel):
     notes: str | None = None
     photo_url: str | None = None
     created_at: datetime
-    activities: list[ActivityResponse] = []
+    activities: list[ActivityResponse] | None = None

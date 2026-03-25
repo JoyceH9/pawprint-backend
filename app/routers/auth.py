@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
@@ -8,6 +10,7 @@ from app.models.user import User
 from app.schemas.user import RegisterResponse, Token, UserCreate, UserResponse
 from app.services.auth import create_access_token, hash_password, verify_password
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -52,16 +55,37 @@ async def login(
     db: AsyncSession = Depends(get_db),
 ):
     """Login with email (username field) and password. Returns JWT token."""
+    # 调试日志：打印接收到的表单数据
+    logger.info(f"=== 登录调试开始 ===")
+    logger.info(f"接收到的 username (实际是email): '{form_data.username}'")
+    logger.info(f"接收到的 password 长度: {len(form_data.password)}")
+    logger.info(f"接收到的 password 内容: '{form_data.password}'")
+    
     # OAuth2PasswordRequestForm uses "username" field — we treat it as email
-    result = await db.execute(select(User).where(User.email == form_data.username))
+    email = form_data.username.strip().lower()
+    result = await db.execute(select(User).where(User.email == email))
     user = result.scalar_one_or_none()
+    
+    # 调试日志：打印查询结果
+    logger.info(f"数据库查询到的用户: {user}")
+    if user:
+        logger.info(f"用户ID: {user.id}, 用户名: {user.username}, 邮箱: {user.email}")
+        logger.info(f"数据库中的哈希密码: {user.hashed_password}")
+    
+    # 调试：单独验证密码
+    if user:
+        verify_result = verify_password(form_data.password, user.hashed_password)
+        logger.info(f"密码验证结果: {verify_result}")
 
     if not user or not verify_password(form_data.password, user.hashed_password):
+        logger.warning(f"登录失败: 用户不存在或密码错误")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password.",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    
+    logger.info(f"登录成功，生成 token")
 
     token = create_access_token({"sub": str(user.id)})
     return Token(access_token=token)
