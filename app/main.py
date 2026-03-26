@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
-from app.routers import auth, daily_logs, medical, pets, reminders, upload
+from app.routers import auth, daily_logs, medical, pets, reminders, upload, products
 
 # 配置日志
 logging.basicConfig(
@@ -50,6 +50,7 @@ app.include_router(medical.router, prefix="/pets", tags=["Medical Records"])
 app.include_router(daily_logs.router, prefix="/pets", tags=["Daily Logs"])
 app.include_router(reminders.router, prefix="/pets", tags=["Reminders"])
 app.include_router(upload.router, prefix="/upload", tags=["Upload"])
+app.include_router(products.router, prefix="/products", tags=["Products"])
 
 
 @app.get("/", tags=["Health"])
