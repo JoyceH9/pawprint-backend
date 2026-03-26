@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "PawPrint",
+    "slug": "pawprint",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#fbf5f0"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#fbf5f0"
+      }
+    },
+    "scheme": "pawprint",
+    "plugins": ["expo-router", "expo-font"]
+  }
+}
