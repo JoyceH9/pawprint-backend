@@ -1,35 +1,31 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 
 interface PillBadgeProps {
   label: string;
-  backgroundColor?: string;
-  textColor?: string;
-  style?: object;
+  style?: ViewStyle;
 }
 
-export function PillBadge({
-  label,
-  backgroundColor = 'rgba(255, 255, 255, 0.3)',
-  textColor = '#ffffff',
-  style,
-}: PillBadgeProps) {
+export function PillBadge({ label, style }: PillBadgeProps) {
   return (
-    <View style={[styles.badge, { backgroundColor }, style]}>
-      <Text style={[styles.text, { color: textColor }]}>{label}</Text>
+    <View style={[styles.pill, style]}>
+      <Text style={styles.label}>{label}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  badge: {
-    borderRadius: 9999,
+  pill: {
+    backgroundColor: '#f6f0ea',
+    borderRadius: 20,
     paddingHorizontal: 12,
-    paddingVertical: 4,
-    alignSelf: 'flex-start',
+    paddingVertical: 5,
+    borderWidth: 1,
+    borderColor: '#e2dcd6',
   },
-  text: {
+  label: {
     fontSize: 12,
-    fontFamily: 'BeVietnamPro_500Medium',
+    color: '#5e5b57',
+    fontFamily: 'BeVietnamPro_400Regular',
   },
 });

@@ -68,6 +68,15 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="products"
+        options={{
+          title: 'Products',
+          tabBarIcon: ({ focused, color }) => (
+            <TabIcon name={focused ? 'storefront' : 'storefront-outline'} focused={focused} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="alerts"
         options={{
           title: 'Alerts',

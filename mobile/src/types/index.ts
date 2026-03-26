@@ -74,3 +74,48 @@ export interface Reminder {
   recurrence?: string;
   is_enabled: boolean;
 }
+
+export interface Product {
+  id: number;
+  name: string;
+  brand: string;
+  category: 'cat_food' | 'cat_treats';
+  image_url?: string;
+  description?: string;
+  weight_spec?: string;
+  price_range?: string;
+  ingredients_raw?: string;
+  protein_percent?: number;
+  fat_percent?: number;
+  fiber_percent?: number;
+  moisture_percent?: number;
+  ash_percent?: number;
+  function_tags_list: string[];
+  ingredient_tags_list: string[];
+  avg_rating: number;
+  review_count: number;
+  created_at: string;
+}
+
+export interface ProductListItem {
+  id: number;
+  name: string;
+  brand: string;
+  category: 'cat_food' | 'cat_treats';
+  image_url?: string;
+  avg_rating: number;
+  review_count: number;
+  function_tags_list: string[];
+  ingredient_tags_list: string[];
+}
+
+export interface ProductReview {
+  id: number;
+  product_id: number;
+  user_id: number;
+  user_email: string;
+  rating: number;
+  title?: string;
+  content?: string;
+  created_at: string;
+}
